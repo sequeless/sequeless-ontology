@@ -50,6 +50,15 @@ public final class SqVocabulary {
     /** {@code sq:displayLabel} — feeds {@code PropertyDefinition.displayLabel()}. */
     static final Property DISPLAY_LABEL = property("displayLabel");
 
+    /** {@code sq:filterable} — feeds {@code PropertyDefinition.filterable()}; defaults to true when absent. */
+    static final Property FILTERABLE = property("filterable");
+
+    /**
+     * {@code sq:sortable} — feeds {@code PropertyDefinition.sortable()}; when absent, the value is
+     * derived from the cardinality maximum (spec 17), not from this term.
+     */
+    static final Property SORTABLE = property("sortable");
+
     /** {@code sq:abstract} — feeds {@code TypeDefinition.isAbstract()}. */
     static final Property ABSTRACT = property("abstract");
 

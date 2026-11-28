@@ -59,6 +59,18 @@ sq:displayLabel
     rdfs:domain rdf:Property ;
     rdfs:range xsd:boolean .
 
+sq:filterable
+    a owl:AnnotationProperty ;
+    rdfs:domain rdf:Property ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Feeds PropertyDefinition.filterable(). Defaults to true when absent." .
+
+sq:sortable
+    a owl:AnnotationProperty ;
+    rdfs:domain rdf:Property ;
+    rdfs:range xsd:boolean ;
+    rdfs:comment "Feeds PropertyDefinition.sortable(). When absent, the property is sortable exactly when its cardinality maximum is 1 (spec 17 sort rule)." .
+
 sq:abstract
     a owl:AnnotationProperty ;
     rdfs:domain owl:Class ;

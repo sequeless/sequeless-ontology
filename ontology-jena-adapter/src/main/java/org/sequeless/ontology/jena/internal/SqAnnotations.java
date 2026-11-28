@@ -48,6 +48,18 @@ final class SqAnnotations {
     /**
      * @param subject the subject to read the annotation from; must not be {@code null}
      * @param property the annotation property to look up; must not be {@code null}
+     * @return the boolean value of {@code subject}'s statement for {@code property}, or {@link
+     *     Optional#empty()} if none exists, so the caller can supply a default that depends on
+     *     other facts
+     */
+    static Optional<Boolean> optionalBool(Resource subject, Property property) {
+        Statement statement = subject.getProperty(property);
+        return statement == null ? Optional.empty() : Optional.of(statement.getBoolean());
+    }
+
+    /**
+     * @param subject the subject to read the annotation from; must not be {@code null}
+     * @param property the annotation property to look up; must not be {@code null}
      * @param defaultValue the value to return when {@code subject} has no statement for {@code
      *     property}
      * @return the integer value of {@code subject}'s statement for {@code property}, or {@code
