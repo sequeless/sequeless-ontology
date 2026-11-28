@@ -20,6 +20,8 @@ import java.util.Objects;
  * @param displayHints this property's ordering, grouping, and visibility hints; must not be
  *     {@code null}
  * @param datatype the scalar type this property's values hold; must not be {@code null}
+ * @param filterable whether this property may be used as a filter ({@code sq:filterable})
+ * @param sortable whether this property may be used as a sort key ({@code sq:sortable})
  */
 public record AttributeDefinition(
         String iri,
@@ -31,8 +33,41 @@ public record AttributeDefinition(
         boolean readOnly,
         boolean displayLabel,
         DisplayHints displayHints,
-        Datatype datatype)
+        Datatype datatype,
+        boolean filterable,
+        boolean sortable)
         implements PropertyDefinition {
+
+    /**
+     * Builds an attribute with the default filter and sort capabilities: filterable, and sortable
+     * exactly when the cardinality maximum is 1.
+     */
+    public AttributeDefinition(
+            String iri,
+            String label,
+            Cardinality cardinality,
+            boolean facet,
+            boolean indexed,
+            boolean searchable,
+            boolean readOnly,
+            boolean displayLabel,
+            DisplayHints displayHints,
+            Datatype datatype) {
+        this(
+                iri,
+                label,
+                cardinality,
+                facet,
+                indexed,
+                searchable,
+                readOnly,
+                displayLabel,
+                displayHints,
+                datatype,
+                true,
+                Objects.requireNonNull(cardinality, "cardinality must not be null")
+                        .maxIsExactlyOne());
+    }
 
     public AttributeDefinition {
         if (iri == null || iri.isBlank()) {

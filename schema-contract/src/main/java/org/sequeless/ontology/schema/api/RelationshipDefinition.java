@@ -24,6 +24,8 @@ import java.util.Optional;
  * @param inverseIri the IRI of this relationship's {@code owl:inverseOf} partner, if declared;
  *     must not be {@code null} (the {@link Optional} wrapper itself, not just its contents)
  * @param transitive whether this relationship is declared {@code owl:TransitiveProperty}
+ * @param filterable whether this property may be used as a filter ({@code sq:filterable})
+ * @param sortable whether this property may be used as a sort key ({@code sq:sortable})
  */
 public record RelationshipDefinition(
         String iri,
@@ -37,8 +39,45 @@ public record RelationshipDefinition(
         DisplayHints displayHints,
         String targetTypeIri,
         Optional<String> inverseIri,
-        boolean transitive)
+        boolean transitive,
+        boolean filterable,
+        boolean sortable)
         implements PropertyDefinition {
+
+    /**
+     * Builds a relationship with the default filter and sort capabilities: filterable, and sortable
+     * exactly when the cardinality maximum is 1.
+     */
+    public RelationshipDefinition(
+            String iri,
+            String label,
+            Cardinality cardinality,
+            boolean facet,
+            boolean indexed,
+            boolean searchable,
+            boolean readOnly,
+            boolean displayLabel,
+            DisplayHints displayHints,
+            String targetTypeIri,
+            Optional<String> inverseIri,
+            boolean transitive) {
+        this(
+                iri,
+                label,
+                cardinality,
+                facet,
+                indexed,
+                searchable,
+                readOnly,
+                displayLabel,
+                displayHints,
+                targetTypeIri,
+                inverseIri,
+                transitive,
+                true,
+                Objects.requireNonNull(cardinality, "cardinality must not be null")
+                        .maxIsExactlyOne());
+    }
 
     public RelationshipDefinition {
         if (iri == null || iri.isBlank()) {

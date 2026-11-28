@@ -47,6 +47,18 @@ public sealed interface PropertyDefinition permits AttributeDefinition, Relation
     boolean searchable();
 
     /**
+     * @return whether this property may be used as a filter; {@code true} when the {@code
+     *     sq:filterable} hint is absent
+     */
+    boolean filterable();
+
+    /**
+     * @return whether this property may be used as a sort key; when the {@code sq:sortable} hint
+     *     is absent, {@code true} exactly when {@link #cardinality()}'s maximum is 1
+     */
+    boolean sortable();
+
+    /**
      * @return whether this property is computed and not writable through the generic API
      */
     boolean readOnly();

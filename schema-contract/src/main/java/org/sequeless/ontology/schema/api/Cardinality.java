@@ -29,6 +29,14 @@ public record Cardinality(int min, OptionalInt max) {
     }
 
     /**
+     * @return whether the maximum is exactly 1. This is the default sort rule (spec 17): a property
+     *     whose maximum is exactly 1 is sortable unless its {@code sq:sortable} hint says otherwise.
+     */
+    public boolean maxIsExactlyOne() {
+        return max.isPresent() && max.getAsInt() == 1;
+    }
+
+    /**
      * @return {@code min 0, max unbounded} — the default cardinality when neither a restriction
      *     nor {@code owl:FunctionalProperty} applies
      */

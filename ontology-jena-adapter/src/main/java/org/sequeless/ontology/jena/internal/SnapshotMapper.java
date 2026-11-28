@@ -357,7 +357,9 @@ public final class SnapshotMapper {
                 Optional.empty(),
                 false,
                 datatype,
-                derivation));
+                derivation,
+                SqAnnotations.bool(property, SqVocabulary.FILTERABLE, true),
+                SqAnnotations.optionalBool(property, SqVocabulary.SORTABLE)));
     }
 
     private static Optional<PropertyMeta> objectPropertyMeta(
@@ -401,7 +403,9 @@ public final class SnapshotMapper {
                 inverseIri,
                 property.isTransitive(),
                 null,
-                derivation));
+                derivation,
+                SqAnnotations.bool(property, SqVocabulary.FILTERABLE, true),
+                SqAnnotations.optionalBool(property, SqVocabulary.SORTABLE)));
     }
 
     private static PropertyDefinition toPropertyDefinition(PropertyMeta meta, Cardinality cardinality) {
@@ -418,7 +422,9 @@ public final class SnapshotMapper {
                     meta.displayHints(),
                     meta.targetTypeIri(),
                     meta.inverseIri(),
-                    meta.transitive());
+                    meta.transitive(),
+                    meta.filterable(),
+                    sortable(meta, cardinality));
         }
         return new AttributeDefinition(
                 meta.iri(),
@@ -430,7 +436,14 @@ public final class SnapshotMapper {
                 meta.readOnly(),
                 meta.displayLabel(),
                 meta.displayHints(),
-                meta.datatype());
+                meta.datatype(),
+                meta.filterable(),
+                sortable(meta, cardinality));
+    }
+
+    /** The sort capability: the {@code sq:sortable} hint when asserted, else the spec 17 rule. */
+    private static boolean sortable(PropertyMeta meta, Cardinality cardinality) {
+        return meta.sortableHint().orElseGet(cardinality::maxIsExactlyOne);
     }
 
     /**
@@ -1721,5 +1734,7 @@ public final class SnapshotMapper {
             Optional<String> inverseIri,
             boolean transitive,
             Datatype datatype,
-            Optional<DerivationRule> derivation) {}
+            Optional<DerivationRule> derivation,
+            boolean filterable,
+            Optional<Boolean> sortableHint) {}
 }
