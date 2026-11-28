@@ -4,6 +4,10 @@
     * org.sequeless:schema-contract bumped to 0.2.0,
     * org.sequeless:behaviour-contract bumped to 0.1.1
 
+* The following workspace dependencies were updated
+    * org.sequeless:schema-contract bumped to 0.3.0,
+    * org.sequeless:behaviour-contract bumped to 0.2.1
+
 ## [0.2.0](https://github.com/sequeless/sequeless-ontology/compare/automation-contract-v0.1.1...automation-contract-v0.2.0) (2026-11-26)
 
 

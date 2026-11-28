@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/sequeless/sequeless-ontology/compare/schema-contract-v0.2.0...schema-contract-v0.3.0) (2026-11-28)
+
+
+### Features
+
+* **schema:** add sq:filterable and sq:sortable hints (Refs [#21](https://github.com/sequeless/sequeless-ontology/issues/21)) ([8e89720](https://github.com/sequeless/sequeless-ontology/commit/8e897207f00136b87a857f40e93e9096cfbedfff))
+
 ## [0.2.0](https://github.com/sequeless/sequeless-ontology/compare/schema-contract-v0.1.0...schema-contract-v0.2.0) (2026-11-26)
 
 
