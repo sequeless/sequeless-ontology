@@ -5,6 +5,23 @@
     * org.sequeless:behaviour-contract bumped to 0.2.0,
     * org.sequeless:ontology-testfixtures bumped to 0.2.0
 
+## [0.4.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-jena-adapter-v0.3.0...ontology-jena-adapter-v0.4.0) (2026-11-28)
+
+
+### Features
+
+* **schema:** add sq:filterable and sq:sortable hints (Refs [#21](https://github.com/sequeless/sequeless-ontology/issues/21)) ([8e89720](https://github.com/sequeless/sequeless-ontology/commit/8e897207f00136b87a857f40e93e9096cfbedfff))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+    * org.sequeless:schema-contract bumped to 0.3.0,
+    * org.sequeless:automation-contract bumped to 0.2.1,
+    * org.sequeless:behaviour-contract bumped to 0.2.1,
+    * org.sequeless:ontology-core bumped to 0.2.1,
+    * org.sequeless:ontology-testfixtures bumped to 0.2.1
+
 ## [0.3.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-jena-adapter-v0.2.1...ontology-jena-adapter-v0.3.0) (2026-11-26)
 
 

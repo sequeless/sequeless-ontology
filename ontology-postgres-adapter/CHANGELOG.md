@@ -1,5 +1,9 @@
 # Changelog
 
+* The following workspace dependencies were updated
+    * org.sequeless:ontology-core bumped to 0.2.1,
+    * org.sequeless:ontology-testfixtures bumped to 0.2.1
+
 ## 0.1.0 (2026-11-28)
 
 
