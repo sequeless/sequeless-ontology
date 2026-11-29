@@ -12,7 +12,7 @@
     * org.sequeless:behaviour-contract bumped to 0.2.1,
     * org.sequeless:ontology-core bumped to 0.2.1
 
-## [0.3.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-testfixtures-v0.2.1...ontology-testfixtures-v0.3.0) (2026-11-28)
+## [0.3.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-testfixtures-v0.2.0...ontology-testfixtures-v0.3.0) (2026-11-28)
 
 
 ### Features
