@@ -21,13 +21,13 @@
   <properties>
     <maven.compiler.release>25</maven.compiler.release>
     <sequeless.github.repository>sequeless-ontology</sequeless.github.repository>
-    <flatten.version>1.9.0</flatten.version>
+    <flatten.version>1.10.1</flatten.version>
     <!-- The parent manages only ArchUnit, so this module pins what it uses (spec 5.3, D24). jena.version is the prototype root's. -->
     <jackson-databind.version>2.23.0</jackson-databind.version>
-    <jena.version>6.2.0</jena.version>
-    <junit-jupiter.version>5.14.4</junit-jupiter.version>
+    <jena.version>6.3.0</jena.version>
+    <junit-jupiter.version>5.14.5</junit-jupiter.version>
     <assertj-core.version>3.27.7</assertj-core.version>
-    <mockito-core.version>5.24.0</mockito-core.version>
+    <mockito-core.version>5.25.0</mockito-core.version>
 
     <!-- JaCoCo line-coverage check: off until the module opts in (CONTRIBUTING.md, Coverage). -->
     <jacoco.check.skip>true</jacoco.check.skip>
@@ -97,7 +97,7 @@
     <dependency>
       <groupId>org.sequeless</groupId>
       <artifactId>filter-core</artifactId>
-      <version>0.1.4</version>
+      <version>0.1.6</version>
     </dependency>
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
