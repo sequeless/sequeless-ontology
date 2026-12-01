@@ -25,6 +25,7 @@
     <!-- The parent manages only ArchUnit, so this module pins what it uses (spec 5.3, D24). jena.version is the prototype root's. -->
     <jackson-databind.version>2.23.0</jackson-databind.version>
     <jena.version>6.3.0</jena.version>
+    <slf4j.version>2.0.20</slf4j.version>
     <junit-jupiter.version>5.14.5</junit-jupiter.version>
     <assertj-core.version>3.27.7</assertj-core.version>
     <mockito-core.version>5.25.0</mockito-core.version>
@@ -42,6 +43,9 @@
     over 1.19.0, commons-lang3 3.20.0 over 3.18.0). commons-io 2.22.0 and commons-lang3 3.20.0 are
     the versions the prototype resolves. commons-codec 1.22.0 is the highest version a Jena path
     asks for; the prototype resolves 1.21.0 through the Spring Boot BOM, so this module pins higher.
+    slf4j-api is pinned to 2.0.20 for the same reason: jena-base and archunit's test path ask for
+    2.0.18, while jena-arq's jcl-over-slf4j 2.0.20 asks for 2.0.20, and the enforcer's
+    DependencyConvergence rule fails on two versions.
   -->
   <dependencyManagement>
     <dependencies>
@@ -59,6 +63,11 @@
         <groupId>org.apache.commons</groupId>
         <artifactId>commons-lang3</artifactId>
         <version>3.22.0</version>
+      </dependency>
+      <dependency>
+        <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-api</artifactId>
+        <version>${slf4j.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
