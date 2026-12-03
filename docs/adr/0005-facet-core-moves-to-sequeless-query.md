@@ -2,7 +2,7 @@
 
 - Status: accepted
 - Date: 2026-10-14
-- Accepted: 2026-11-26, by spec 14 (the sequeless-query side) and spec 16 (this repo's deletion)
+- Accepted: 2026-11-26, by spec 14 (the sequeless-query side) and PR #26 (this repo's facet module change)
 - Supersedes: 0002
 
 ADR 0002 put `facet-core` here as neutral ground, so that sequeless-ontology and sequeless-filter
