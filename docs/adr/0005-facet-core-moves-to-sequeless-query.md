@@ -12,8 +12,8 @@ SPI, and the RDF-backed `FacetSource` never landed here. Everything `facet-core`
 be filtered, which Ontology versions are in scope, traversal, concept values) is part of answering
 a Browse. So `facet-core` and `facet-core-testfixtures` move to the new `sequeless-query` repo.
 There, Facets are produced from `schema-contract` and bridged into sequeless-filter's
-`FieldContributor`. sequeless-ontology and sequeless-filter still don't depend on each other. They
-now don't depend on `facet-core` either.
+`FieldContributor`. sequeless-ontology and sequeless-filter still do not depend on each other. They
+now do not depend on `facet-core` either.
 
 ## Consequences
 
