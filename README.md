@@ -168,20 +168,7 @@ The versions below come from [`.release-please-manifest.json`](.release-please-m
 | `ontology-postgres-adapter` | 0.2.0 |
 | `ontology-testfixtures` | 0.3.0 |
 
-### Recent and open work
-
-Recent merged work:
-
-- PR #29 adds the `sq:filterable` and `sq:sortable` schema hints. It closes issue #21.
-- PR #27 adds the PostgreSQL ontology document store.
-- PR #22 makes `NoConsistentOntologyException` the typed port failure.
-- PR #14 adds the validation API and its Jena implementation.
-- PR #26 completes this repository's part of the facet contract change to sequeless-query. [ADR 0005](docs/adr/0005-facet-core-moves-to-sequeless-query.md) records the decision.
-
-Open now:
-
-- PR #35 updates Maven dependencies, including Spotless from 2.46.1 to 3.12.0.
-- Issue #1 is the Renovate dependency dashboard.
+Recent merged and open work is listed in [`docs/recent-and-open-work.md`](docs/recent-and-open-work.md).
 
 ### Deferred in code
 
@@ -206,6 +193,7 @@ make new-adr title="Some decision"   # make a new ADR
 - [`docs/adr/`](docs/adr/): architecture decision records.
   - [ADR 0004](docs/adr/0004-thin-core-jena-adapter-independent-versions.md): a thin `ontology-core`, the Jena adapter, and one version per module. Deployable applications do the wiring. Status: proposed.
   - [ADR 0006](docs/adr/0006-supersede-0001-in-part.md): supersedes two clauses of ADR 0001. Status: proposed.
+- [`docs/recent-and-open-work.md`](docs/recent-and-open-work.md): recent merged PRs and open PRs and issues.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md): the workflow, commit rules and quality gates.
 - [`CHANGELOG.md`](CHANGELOG.md): the legacy semantic-release history. No tool updates it.
 - Module changelogs, which release-please writes: [`ontology-core`](ontology-core/CHANGELOG.md), [`schema-contract`](schema-contract/CHANGELOG.md), [`behaviour-contract`](behaviour-contract/CHANGELOG.md), [`automation-contract`](automation-contract/CHANGELOG.md), [`ontology-jena-adapter`](ontology-jena-adapter/CHANGELOG.md), [`ontology-postgres-adapter`](ontology-postgres-adapter/CHANGELOG.md), and [`ontology-testfixtures`](ontology-testfixtures/CHANGELOG.md).

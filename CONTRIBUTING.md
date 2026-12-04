@@ -9,6 +9,11 @@ needed. A devcontainer (`.devcontainer/`) provides a ready JDK 25 toolchain.
 make verify    # confirm a green baseline
 ```
 
+Builds that read from GitHub Packages need a token. Export `GITHUB_PACKAGES_TOKEN` in your shell,
+with a token that can read packages. In `~/.m2/settings.xml`, the `github` server takes its
+password from it: `<password>${env.GITHUB_PACKAGES_TOKEN}</password>`. CI reads the
+`PACKAGES_READ_TOKEN` organisation secret.
+
 There are no local git hooks — Conventional Commits and release-please run in CI only,
 not via husky or any pre-commit/pre-push tooling.
 
