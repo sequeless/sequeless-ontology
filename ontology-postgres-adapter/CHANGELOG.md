@@ -4,6 +4,13 @@
     * org.sequeless:ontology-core bumped to 0.2.1,
     * org.sequeless:ontology-testfixtures bumped to 0.2.1
 
+## [0.2.1](https://github.com/sequeless/sequeless-ontology/compare/ontology-postgres-adapter-v0.2.0...ontology-postgres-adapter-v0.2.1) (2026-12-05)
+
+
+### Documentation
+
+* **postgres-adapter:** correct the compile dependencies and wording ([28e6109](https://github.com/sequeless/sequeless-ontology/commit/28e610994a0f67434e9fb1f22113c7b986beb210))
+
 ## [0.2.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-postgres-adapter-v0.1.0...ontology-postgres-adapter-v0.2.0) (2026-11-28)
 
 
