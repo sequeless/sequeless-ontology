@@ -14,17 +14,16 @@ with a token that can read packages. In `~/.m2/settings.xml`, the `github` serve
 password from it: `<password>${env.GITHUB_PACKAGES_TOKEN}</password>`. CI reads the
 `PACKAGES_READ_TOKEN` organisation secret.
 
-There are no local git hooks — Conventional Commits and release-please run in CI only,
-not via husky or any pre-commit/pre-push tooling.
+There are no local git hooks. Conventional Commits are checked in CI, not on commit. Releases run
+through release-please in CI, not via husky or any pre-commit/pre-push tooling.
 
 ## Workflow
 
 1. **Branch** off `main`.
 2. **Make the change** with tests — the test is the specification. Format with `make fmt`.
 3. **Verify** with `make verify` (`./mvnw -B verify`).
-4. **Commit** using **Conventional Commits** — nothing enforces this locally; the PR
-   template and review are what keep PR titles to the convention.
-5. **Open a PR** following the template; CI runs all gates.
+4. **Commit** using Conventional Commits.
+5. **Open a PR** following the template. The `pr-title.yml` check lints the PR title with commitlint. CI runs all gates.
 
 ## Conventional Commits
 
