@@ -1292,6 +1292,10 @@ public final class SnapshotMapper {
 
         Optional<String> guard = SqAnnotations.string(node, SqVocabulary.GUARD);
         Optional<String> guardMessage = SqAnnotations.string(node, SqVocabulary.GUARD_MESSAGE);
+        // A blank value counts as absent: the Transition constructor rejects a present blank label.
+        Optional<String> label = SqAnnotations.string(node, SqVocabulary.LABEL)
+                .filter(value -> !value.isBlank())
+                .or(() -> SqAnnotations.string(node, RDFS.label).filter(value -> !value.isBlank()));
 
         Optional<List<Action>> actions = actionsOf(stateMachineIri, name, node, model, issues);
         if (actions.isEmpty()) {
@@ -1299,7 +1303,8 @@ public final class SnapshotMapper {
         }
 
         try {
-            Transition transition = new Transition(name, fromStateIri, toStateIri, trigger.get(), guard, guardMessage);
+            Transition transition =
+                    new Transition(name, fromStateIri, toStateIri, trigger.get(), guard, guardMessage, label);
             return Optional.of(new ParsedTransition(transition, actions.get()));
         } catch (IllegalArgumentException e) {
             issues.add(error(

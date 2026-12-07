@@ -32,6 +32,9 @@ import java.util.Optional;
  * @param guardMessage optional reason text shown when {@link #guard()} evaluates false ({@code
  *     sq:guardMessage}); must not be {@code null} (the {@link Optional} wrapper itself, not just
  *     its contents)
+ * @param label optional human-readable label of this transition ({@code sq:label}); when present it
+ *     must not be blank; must not be {@code null} (the {@link Optional} wrapper itself, not just
+ *     its contents)
  */
 public record Transition(
         String name,
@@ -39,7 +42,29 @@ public record Transition(
         String toStateIri,
         TriggerSpec trigger,
         Optional<String> guard,
-        Optional<String> guardMessage) {
+        Optional<String> guardMessage,
+        Optional<String> label) {
+
+    /**
+     * A transition with no label.
+     *
+     * @param name the transition's id; must not be blank
+     * @param fromStateIri the IRI of the state this transition departs from; must not be blank
+     * @param toStateIri the IRI of the state this transition arrives at; must not be blank
+     * @param trigger what makes this transition eligible to fire; must not be {@code null}
+     * @param guard optional JEXL source deciding availability; must not be {@code null}
+     * @param guardMessage optional reason text shown when the guard is false; must not be {@code
+     *     null}
+     */
+    public Transition(
+            String name,
+            String fromStateIri,
+            String toStateIri,
+            TriggerSpec trigger,
+            Optional<String> guard,
+            Optional<String> guardMessage) {
+        this(name, fromStateIri, toStateIri, trigger, guard, guardMessage, Optional.empty());
+    }
 
     public Transition {
         if (name == null || name.isBlank()) {
@@ -54,5 +79,9 @@ public record Transition(
         Objects.requireNonNull(trigger, "trigger must not be null");
         Objects.requireNonNull(guard, "guard must not be null");
         Objects.requireNonNull(guardMessage, "guardMessage must not be null");
+        Objects.requireNonNull(label, "label must not be null");
+        if (label.isPresent() && label.get().isBlank()) {
+            throw new IllegalArgumentException("Transition label must not be blank when present");
+        }
     }
 }

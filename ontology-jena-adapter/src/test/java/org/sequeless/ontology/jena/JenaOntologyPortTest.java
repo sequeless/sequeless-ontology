@@ -3,7 +3,13 @@ package org.sequeless.ontology.jena;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.time.Instant;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.sequeless.kernel.identity.Scope;
 import org.sequeless.kernel.identity.TenantId;
@@ -12,11 +18,15 @@ import org.sequeless.ontology.api.ImportReport;
 import org.sequeless.ontology.api.OntologyDocument;
 import org.sequeless.ontology.api.OntologyException;
 import org.sequeless.ontology.api.OntologyFormat;
+import org.sequeless.ontology.api.OntologyIssue;
 import org.sequeless.ontology.api.OntologyReport;
+import org.sequeless.ontology.api.Severity;
 import org.sequeless.ontology.jena.internal.ImportResolver;
 import org.sequeless.ontology.schema.api.OntologyVersion;
 import org.sequeless.ontology.schema.api.Schema;
 import org.sequeless.ontology.schema.spi.NoConsistentOntologyException;
+import org.sequeless.ontology.spi.OntologyDocumentStore;
+import org.sequeless.ontology.spi.StoredOntologyDocument;
 import org.sequeless.ontology.testfixtures.Fixtures;
 
 /**
@@ -30,6 +40,7 @@ import org.sequeless.ontology.testfixtures.Fixtures;
 class JenaOntologyPortTest {
 
     private static final Scope SCOPE = Fixtures.defaultScope();
+    private static final String SOURCE_PROPERTY = "sequeless.ontology.source";
 
     @Test
     void fromDocumentNeverThrowsEvenForAnInconsistentDocument() {
@@ -215,5 +226,120 @@ class JenaOntologyPortTest {
 
         port.importDocument(SCOPE, Fixtures.referenceOntology(), ImportMode.REPLACE);
         assertThat(Halves.of(port).version()).isEqualTo(new OntologyVersion(4));
+    }
+
+    @Test
+    void malformedTurtleImportReportsSyntaxErrorWithLineAndColumn() {
+        JenaOntologyPort port = JenaOntologyPort.fromDocument(
+                Fixtures.referenceOntology(), ReasonerSetting.OWL, () -> Set.of("workload"));
+
+        assertThatThrownBy(() -> port.importDocument(SCOPE, malformedTurtle(), ImportMode.REPLACE))
+                .isInstanceOf(OntologyException.class)
+                .satisfies(thrown -> {
+                    OntologyReport report = ((OntologyException) thrown).report();
+                    assertThat(report.consistent()).isFalse();
+                    assertThat(report.issues()).hasSize(1);
+                    assertSyntaxError(report.issues().get(0));
+                });
+    }
+
+    @Test
+    void validateOfMalformedTurtleIsNotAcceptedAndKeepsPositions() {
+        JenaOntologyPort port = JenaOntologyPort.fromDocument(
+                Fixtures.referenceOntology(), ReasonerSetting.OWL, () -> Set.of("workload"));
+
+        ImportReport report = port.validate(SCOPE, malformedTurtle());
+
+        assertThat(report.accepted()).isFalse();
+        assertThat(report.typeCount()).isZero();
+        assertThat(report.report().consistent()).isFalse();
+        assertThat(report.report().issues()).hasSize(1);
+        assertSyntaxError(report.report().issues().get(0));
+    }
+
+    @Test
+    void validateOfAConsistentDocumentDoesNotChangeTheVersion() {
+        JenaOntologyPort port = JenaOntologyPort.fromDocument(
+                Fixtures.referenceOntology(), ReasonerSetting.OWL, () -> Set.of("workload"));
+        Halves before = Halves.of(port);
+        int expectedTypes = JenaOntologyPort.fromDocument(
+                        Fixtures.inverseTransitiveOntology(), ReasonerSetting.OWL, () -> Set.of("workload"))
+                .schema(TenantId.DEFAULT)
+                .types()
+                .size();
+
+        ImportReport report = port.validate(SCOPE, Fixtures.inverseTransitiveOntology());
+
+        assertThat(report.accepted()).isTrue();
+        assertThat(report.report().consistent()).isTrue();
+        assertThat(report.typeCount()).isEqualTo(expectedTypes);
+        assertThat(Halves.of(port)).isEqualTo(before);
+        assertThat(Halves.of(port).version()).isEqualTo(new OntologyVersion(1));
+    }
+
+    @Test
+    void validateDoesNotWriteToTheDocumentStore() {
+        InMemoryOntologyDocumentStore store = new InMemoryOntologyDocumentStore();
+        store.activate(SCOPE, Fixtures.referenceOntology());
+        JenaOntologyPort port = JenaOntologyPort.fromStore(
+                store, SCOPE, SOURCE_PROPERTY, null, ReasonerSetting.OWL, () -> Set.of("workload"));
+        StoredOntologyDocument active = store.active(SCOPE).orElseThrow();
+        Halves before = Halves.of(port);
+
+        assertThat(port.validate(SCOPE, Fixtures.inverseTransitiveOntology()).accepted())
+                .isTrue();
+        assertThat(port.validate(SCOPE, Fixtures.inconsistentOntology()).accepted())
+                .isFalse();
+
+        // An activation would replace the stored document with a new version; none may happen.
+        assertThat(store.active(SCOPE)).contains(active);
+        assertThat(Halves.of(port)).isEqualTo(before);
+    }
+
+    /**
+     * Turtle with an unterminated string literal on line 3, which RIOT rejects with a position.
+     */
+    private static OntologyDocument malformedTurtle() {
+        return new OntologyDocument("""
+                @prefix ex: <https://sequeless.dev/ns/ref#> .
+
+                ex:Thing ex:label "unterminated .
+                """, OntologyFormat.TURTLE);
+    }
+
+    private static void assertSyntaxError(OntologyIssue issue) {
+        assertThat(issue.severity()).isEqualTo(Severity.ERROR);
+        assertThat(issue.code()).contains(OntologyIssue.CODE_SYNTAX_ERROR);
+        assertThat(issue.line().orElse(0)).isGreaterThanOrEqualTo(1);
+        assertThat(issue.column().orElse(0)).isGreaterThanOrEqualTo(1);
+        assertThat(issue.message()).startsWith("Failed to parse the ontology: ");
+    }
+
+    /**
+     * A per-tenant version counter with no persistence at all, duplicated from {@link
+     * JenaOntologyPortStorePersistenceTest} for the same reason that class gives: a local copy is
+     * cheaper and clearer than coupling this test to a shared fake.
+     */
+    private static final class InMemoryOntologyDocumentStore implements OntologyDocumentStore {
+
+        private final Map<TenantId, StoredOntologyDocument> active = new LinkedHashMap<>();
+        private final Map<TenantId, Integer> nextVersion = new LinkedHashMap<>();
+
+        @Override
+        public Optional<StoredOntologyDocument> active(Scope scope) {
+            Objects.requireNonNull(scope, "scope must not be null");
+            return Optional.ofNullable(active.get(scope.tenantId()));
+        }
+
+        @Override
+        public StoredOntologyDocument activate(Scope scope, OntologyDocument document) {
+            Objects.requireNonNull(scope, "scope must not be null");
+            Objects.requireNonNull(document, "document must not be null");
+            int version = nextVersion.merge(scope.tenantId(), 1, Integer::sum);
+            StoredOntologyDocument stored =
+                    new StoredOntologyDocument(UUID.randomUUID(), version, document, Instant.now());
+            active.put(scope.tenantId(), stored);
+            return stored;
+        }
     }
 }

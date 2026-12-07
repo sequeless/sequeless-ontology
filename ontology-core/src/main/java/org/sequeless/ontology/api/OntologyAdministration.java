@@ -1,5 +1,6 @@
 package org.sequeless.ontology.api;
 
+import java.util.Objects;
 import org.sequeless.kernel.identity.Scope;
 
 /**
@@ -45,12 +46,17 @@ import org.sequeless.kernel.identity.Scope;
  *   <li><b>Versions.</b> A successful import gives the halves a strictly greater {@code
  *       ontologyVersion} than the one they had before. A successful reload gives a version that is
  *       not lower than that one. All three halves of one activation share one version.
- *   <li><b>Inconsistency is always thrown, never returned.</b> {@link #reload(Scope)} and {@link
- *       #importDocument(Scope, OntologyDocument, ImportMode)} both throw {@link OntologyException}
- *       — carrying a non-{@link OntologyReport#consistent()} {@link OntologyReport} — rather than
- *       returning a report that represents an inconsistent ontology as if it were usable. A caller
- *       can therefore treat "this method returned normally" as "the ontology is consistent" without
- *       inspecting anything further.
+ *   <li><b>Inconsistency is always thrown, never returned, by reload and importDocument.</b> {@link
+ *       #reload(Scope)} and {@link #importDocument(Scope, OntologyDocument, ImportMode)} both throw
+ *       {@link OntologyException}, carrying a non-{@link OntologyReport#consistent()} {@link
+ *       OntologyReport}, rather than returning a report that represents an inconsistent ontology as
+ *       if it were usable. A caller can therefore treat "this method returned normally" as "the
+ *       ontology is consistent" without inspecting anything further. {@link #validate(Scope,
+ *       OntologyDocument)} is the exception: it returns an {@link ImportReport} with {@code accepted}
+ *       false instead of throwing.
+ *   <li><b>Validation never adopts.</b> {@link #validate(Scope, OntologyDocument)} builds and checks
+ *       a document but never changes the halves, their version or the document store, whatever the
+ *       outcome.
  * </ul>
  */
 public interface OntologyAdministration {
@@ -99,4 +105,29 @@ public interface OntologyAdministration {
      *     halves remain what the read ports return
      */
     ImportReport importDocument(Scope scope, OntologyDocument document, ImportMode mode);
+
+    /**
+     * Builds and checks {@code document} exactly as {@link #importDocument} does, then stops. The
+     * result is never adopted: the halves, their version and the document store are unchanged
+     * whatever the outcome. Unlike {@code importDocument}, an inconsistent document is not thrown. A
+     * consistent document returns {@code new ImportReport(true, report, typeCount)}, and an
+     * inconsistent one returns {@code new ImportReport(false, report, 0)}, so the caller can show the
+     * issues without an error path.
+     *
+     * <p>This default implementation throws {@link UnsupportedOperationException}. An implementation
+     * that offers validation overrides it.
+     *
+     * @param scope the tenant and principal the request is made on behalf of; must not be {@code
+     *     null}
+     * @param document the ontology document to check; must not be {@code null}
+     * @return a non-null report; {@code accepted} is {@code false} only when the document is
+     *     inconsistent
+     * @throws NullPointerException if any argument is {@code null}
+     * @throws UnsupportedOperationException if this implementation does not support validation
+     */
+    default ImportReport validate(Scope scope, OntologyDocument document) {
+        Objects.requireNonNull(scope, "scope must not be null");
+        Objects.requireNonNull(document, "document must not be null");
+        throw new UnsupportedOperationException("this OntologyAdministration does not support validate");
+    }
 }
