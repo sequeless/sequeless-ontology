@@ -12,6 +12,9 @@
     * org.sequeless:behaviour-contract bumped to 0.2.1,
     * org.sequeless:ontology-core bumped to 0.2.1
 
+* The following workspace dependencies were updated
+    * org.sequeless:automation-contract bumped to 0.4.0
+
 ## [0.4.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-testfixtures-v0.3.0...ontology-testfixtures-v0.4.0) (2026-12-07)
 
 
