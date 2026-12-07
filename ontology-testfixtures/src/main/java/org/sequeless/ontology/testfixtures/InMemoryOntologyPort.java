@@ -94,19 +94,40 @@ public final class InMemoryOntologyPort
     }
 
     /**
+     * Changes no state. A document that {@link #importDocument} would reject comes back with
+     * {@code accepted} false rather than as an exception.
+     */
+    @Override
+    public ImportReport validate(Scope scope, OntologyDocument document) {
+        Objects.requireNonNull(scope, "scope must not be null");
+        Objects.requireNonNull(document, "document must not be null");
+        if (isKnownInconsistent(document)) {
+            return new ImportReport(false, knownInconsistentReport(), 0);
+        }
+        return new ImportReport(true, new OntologyReport(true, List.of()), TYPES.size());
+    }
+
+    /**
      * The one piece of genuine branching in this fake: a document whose content matches {@link
      * Fixtures#inconsistentOntology()} is rejected, everything else is accepted and mapped to the
      * same fixed shape regardless of what it actually contains.
      */
     private static void requireConsistent(OntologyDocument document) {
-        if (document.content().equals(Fixtures.inconsistentOntology().content())) {
-            OntologyReport report = new OntologyReport(
-                    false,
-                    List.of(new OntologyIssue(
-                            Severity.ERROR,
-                            Optional.empty(),
-                            "fake port: document matches the known-inconsistent fixture")));
-            throw new OntologyException(report);
+        if (isKnownInconsistent(document)) {
+            throw new OntologyException(knownInconsistentReport());
         }
+    }
+
+    private static boolean isKnownInconsistent(OntologyDocument document) {
+        return document.content().equals(Fixtures.inconsistentOntology().content());
+    }
+
+    private static OntologyReport knownInconsistentReport() {
+        return new OntologyReport(
+                false,
+                List.of(new OntologyIssue(
+                        Severity.ERROR,
+                        Optional.empty(),
+                        "fake port: document matches the known-inconsistent fixture")));
     }
 }

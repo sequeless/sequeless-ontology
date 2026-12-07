@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 
 import java.util.Optional;
+import java.util.OptionalInt;
 import org.junit.jupiter.api.Test;
 
 class OntologyIssueTest {
@@ -41,5 +42,52 @@ class OntologyIssueTest {
                 .isThrownBy(() -> new OntologyIssue(Severity.ERROR, Optional.empty(), null));
         assertThatIllegalArgumentException()
                 .isThrownBy(() -> new OntologyIssue(Severity.ERROR, Optional.empty(), "  "));
+    }
+
+    @Test
+    void threeArgumentConstructorLeavesCodeLineAndColumnEmpty() {
+        OntologyIssue issue = new OntologyIssue(Severity.ERROR, Optional.empty(), "malformed document");
+
+        assertThat(issue.code()).isEmpty();
+        assertThat(issue.line()).isEqualTo(OptionalInt.empty());
+        assertThat(issue.column()).isEqualTo(OptionalInt.empty());
+    }
+
+    @Test
+    void positionMustBePositiveWhenPresent() {
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> new OntologyIssue(
+                        Severity.ERROR,
+                        Optional.empty(),
+                        "message",
+                        Optional.empty(),
+                        OptionalInt.of(0),
+                        OptionalInt.empty()));
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> new OntologyIssue(
+                        Severity.ERROR,
+                        Optional.empty(),
+                        "message",
+                        Optional.empty(),
+                        OptionalInt.empty(),
+                        OptionalInt.of(-1)));
+        assertThatNullPointerException()
+                .isThrownBy(() -> new OntologyIssue(
+                        Severity.ERROR, Optional.empty(), "message", null, OptionalInt.empty(), OptionalInt.empty()));
+    }
+
+    @Test
+    void codeAndPositionAreKept() {
+        OntologyIssue issue = new OntologyIssue(
+                Severity.ERROR,
+                Optional.empty(),
+                "Failed to parse the ontology: unexpected token",
+                Optional.of(OntologyIssue.CODE_SYNTAX_ERROR),
+                OptionalInt.of(3),
+                OptionalInt.of(7));
+
+        assertThat(issue.code()).contains("SYNTAX_ERROR");
+        assertThat(issue.line()).isEqualTo(OptionalInt.of(3));
+        assertThat(issue.column()).isEqualTo(OptionalInt.of(7));
     }
 }

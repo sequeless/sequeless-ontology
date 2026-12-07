@@ -51,9 +51,10 @@ import org.sequeless.ontology.schema.spi.SchemaSource;
  * arguments), determinism (repeated calls agreeing with <em>each other</em>, not with some fixed
  * expectation), and the structural guarantees the interface javadocs make: a failed import leaves
  * the previous halves intact, export and import round-trip, versions move as the administration
- * port documents, and an inconsistent ontology is always thrown, never returned. A failed reload is
- * not tested here: these interfaces cannot make a port's source inconsistent, so each adapter tests
- * that clause itself. A trivial in-memory
+ * port documents, and an inconsistent ontology is always thrown by reload and importDocument, never
+ * returned (validate reports it with accepted false instead). A failed reload is not tested here:
+ * these interfaces cannot make a port's source inconsistent, so each adapter tests that clause
+ * itself. A trivial in-memory
  * port that does no OWL reasoning at all and a full OWL reasoner must both be able to pass this
  * contract unmodified; reasoner-specific assertions (which superTypes appear, whether an inverse is
  * inferred) belong to an adapter's own test suite, never here. A contract that only a reasoning
@@ -131,6 +132,47 @@ public abstract class OntologyContract {
         assertThatNullPointerException()
                 .isThrownBy(() -> ports.administration()
                         .importDocument(Fixtures.defaultScope(), Fixtures.referenceOntology(), null));
+    }
+
+    @Test
+    void validateRejectsNullScope() {
+        OntologyPorts ports = portFor(Fixtures.referenceOntology());
+        assertThatNullPointerException()
+                .isThrownBy(() -> ports.administration().validate(null, Fixtures.referenceOntology()));
+    }
+
+    @Test
+    void validateRejectsNullDocument() {
+        OntologyPorts ports = portFor(Fixtures.referenceOntology());
+        assertThatNullPointerException()
+                .isThrownBy(() -> ports.administration().validate(Fixtures.defaultScope(), null));
+    }
+
+    @Test
+    void validateOfAConsistentDocumentIsAcceptedAndChangesNothing() {
+        OntologyPorts ports = portFor(Fixtures.referenceOntology());
+        Scope scope = Fixtures.defaultScope();
+
+        Halves before = Halves.read(ports);
+        ImportReport report = ports.administration().validate(scope, Fixtures.referenceOntology());
+
+        assertThat(report.accepted()).isTrue();
+        assertThat(report.report().consistent()).isTrue();
+        assertThat(Halves.read(ports)).isEqualTo(before);
+    }
+
+    @Test
+    void validateOfAnInconsistentDocumentIsNotAcceptedAndDoesNotThrow() {
+        OntologyPorts ports = portFor(Fixtures.referenceOntology());
+        Scope scope = Fixtures.defaultScope();
+
+        Halves before = Halves.read(ports);
+        ImportReport report = ports.administration().validate(scope, Fixtures.inconsistentOntology());
+
+        assertThat(report.accepted()).isFalse();
+        assertThat(report.report().consistent()).isFalse();
+        assertThat(report.typeCount()).isZero();
+        assertThat(Halves.read(ports)).isEqualTo(before);
     }
 
     @Test

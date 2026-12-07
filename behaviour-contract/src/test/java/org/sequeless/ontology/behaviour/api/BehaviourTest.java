@@ -1,12 +1,14 @@
 package org.sequeless.ontology.behaviour.api;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.assertj.core.api.Assertions.assertThatNullPointerException;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.sequeless.ontology.schema.api.OntologyVersion;
 
@@ -94,5 +96,44 @@ class BehaviourTest {
                 .isInstanceOf(UnsupportedOperationException.class);
         assertThatThrownBy(() -> behaviour.derivations().put("x", WORKLOAD))
                 .isInstanceOf(UnsupportedOperationException.class);
+    }
+
+    @Test
+    void sixArgumentTransitionConstructorLeavesLabelEmpty() {
+        Transition transition = new Transition(
+                "fire",
+                "https://example.org/ns#Open",
+                "https://example.org/ns#Done",
+                new UserActionTrigger(),
+                Optional.empty(),
+                Optional.empty());
+
+        assertThat(transition.label()).isEmpty();
+    }
+
+    @Test
+    void transitionLabelIsKept() {
+        assertThat(transitionWithLabel(Optional.of("Start work")).label()).contains("Start work");
+    }
+
+    @Test
+    void transitionLabelMustNotBeBlank() {
+        assertThatIllegalArgumentException().isThrownBy(() -> transitionWithLabel(Optional.of("  ")));
+    }
+
+    @Test
+    void transitionLabelMustNotBeNull() {
+        assertThatNullPointerException().isThrownBy(() -> transitionWithLabel(null));
+    }
+
+    private static Transition transitionWithLabel(Optional<String> label) {
+        return new Transition(
+                "fire",
+                "https://example.org/ns#Open",
+                "https://example.org/ns#Done",
+                new UserActionTrigger(),
+                Optional.empty(),
+                Optional.empty(),
+                label);
     }
 }

@@ -11,10 +11,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.apache.jena.ontapi.model.OntModel;
+import org.apache.jena.riot.RiotException;
 import org.sequeless.kernel.identity.Scope;
 import org.sequeless.kernel.identity.TenantId;
 import org.sequeless.ontology.api.ImportMode;
@@ -162,6 +166,12 @@ public final class JenaOntologyPort implements SchemaSource, BehaviourSource, Au
 
     /** The version of the first activation, and the value the counter starts from. */
     private static final OntologyVersion FIRST_VERSION = new OntologyVersion(1);
+
+    /**
+     * The position RIOT puts in a parse error message, for example {@code [line: 4, col: 1 ]}. RDF
+     * reading throws a plain {@link RiotException} with this text, not a {@code RiotParseException}.
+     */
+    private static final Pattern RIOT_POSITION = Pattern.compile("line: (\\d{1,9}), col: (\\d{1,9})");
 
     private final Supplier<InputStream> sourceLoader;
     private final ReasonerSetting reasoner;
@@ -382,6 +392,24 @@ public final class JenaOntologyPort implements SchemaSource, BehaviourSource, Au
     }
 
     /**
+     * Builds and checks {@code document} exactly as {@link #importDocument} does, then stops. It
+     * never adopts the result, so the halves, the version and the document store are unchanged. An
+     * inconsistent document is returned as a rejected report rather than thrown.
+     */
+    @Override
+    public ImportReport validate(Scope scope, OntologyDocument document) {
+        Objects.requireNonNull(scope, "scope must not be null");
+        Objects.requireNonNull(document, "document must not be null");
+
+        Built built = buildState(streamOf(document));
+        OntologyReport report = built.report();
+        if (!report.consistent()) {
+            return new ImportReport(false, report, 0);
+        }
+        return new ImportReport(true, report, built.schema().types().size());
+    }
+
+    /**
      * The version an imported document takes. With a store, the store assigns it, and {@link #adopt}
      * calls this only after the document is known to be consistent, so a rejected document is never
      * activated in the store.
@@ -446,6 +474,14 @@ public final class JenaOntologyPort implements SchemaSource, BehaviourSource, Au
             OntModel model;
             try {
                 model = OntModelBuilder.build(in, reasoner);
+            } catch (RiotException parseFailure) {
+                Matcher at = RIOT_POSITION.matcher(Objects.toString(parseFailure.getMessage(), ""));
+                boolean found = at.find();
+                return failureState(
+                        "Failed to parse the ontology: " + describe(parseFailure),
+                        Optional.of(OntologyIssue.CODE_SYNTAX_ERROR),
+                        found ? position(Long.parseLong(at.group(1))) : OptionalInt.empty(),
+                        found ? position(Long.parseLong(at.group(2))) : OptionalInt.empty());
             } catch (RuntimeException parseFailure) {
                 return failureState("Failed to parse the ontology: " + describe(parseFailure));
             }
@@ -571,11 +607,30 @@ public final class JenaOntologyPort implements SchemaSource, BehaviourSource, Au
     }
 
     private static Built failureState(String message) {
-        OntologyReport report =
-                new OntologyReport(false, List.of(new OntologyIssue(Severity.ERROR, Optional.empty(), message)));
+        return failureState(message, Optional.empty(), OptionalInt.empty(), OptionalInt.empty());
+    }
+
+    /**
+     * A build that failed entirely, with one {@code ERROR} issue carrying {@code code}, {@code line}
+     * and {@code column}. The position is empty when the parser did not report one.
+     */
+    private static Built failureState(String message, Optional<String> code, OptionalInt line, OptionalInt column) {
+        OntologyReport report = new OntologyReport(
+                false, List.of(new OntologyIssue(Severity.ERROR, Optional.empty(), message, code, line, column)));
         Schema schema = new Schema(FIRST_VERSION, UNBUILDABLE_ONTOLOGY_IRI, Optional.empty(), Map.of(), List.of());
         MappingResult empty = new MappingResult(List.of(), Map.of(), Map.of(), Map.of(), List.of());
         return new Built(null, report, schema, empty);
+    }
+
+    /**
+     * A 1-based position reported by the parser, or empty when the parser reports none (a negative
+     * or zero value). A value above {@link Integer#MAX_VALUE} is capped there.
+     */
+    private static OptionalInt position(long reported) {
+        if (reported < 1) {
+            return OptionalInt.empty();
+        }
+        return OptionalInt.of((int) Math.min(reported, Integer.MAX_VALUE));
     }
 
     private static String describe(RuntimeException e) {

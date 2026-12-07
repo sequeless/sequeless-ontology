@@ -278,6 +278,145 @@ class SnapshotMapperTest {
         assertThat(((SetPropertyAction) actions.get(0)).value()).contains(new IntegerValue(5));
     }
 
+    /**
+     * The transition label is read from {@code sq:label} when present.
+     */
+    @Test
+    void transitionLabelComesFromSqLabel() {
+        String turtle = """
+            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix owl:  <http://www.w3.org/2002/07/owl#> .
+            @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+
+            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+
+            ex:Project a owl:Class .
+            ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .
+            ex:Active a sq:State ; sq:label "Active" ; sq:displayOrder "2"^^xsd:integer .
+
+            ex:Lifecycle
+                a sq:StateMachine ;
+                sq:appliesTo ex:Project ;
+                sq:initialState ex:Draft ;
+                sq:state ex:Draft, ex:Active ;
+                sq:transition
+                    [ a sq:Transition ; sq:name "activate" ; sq:from ex:Draft ; sq:to ex:Active ;
+                      sq:trigger sq:UserAction ; sq:label "Start work" ] .
+            """;
+        MappingResult result = SnapshotMapper.map(buildModel(turtle, ReasonerSetting.NONE));
+
+        assertThat(result.issues()).isEmpty();
+        StateMachineDefinition machine = result.stateMachines().get(Fixtures.PROJECT_IRI);
+        assertThat(machine.transitions().get(0).label()).contains("Start work");
+    }
+
+    /**
+     * With no {@code sq:label}, the transition label falls back to {@code rdfs:label}.
+     */
+    @Test
+    void transitionLabelFallsBackToRdfsLabel() {
+        String turtle = """
+            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix owl:  <http://www.w3.org/2002/07/owl#> .
+            @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+            @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+
+            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+
+            ex:Project a owl:Class .
+            ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .
+            ex:Active a sq:State ; sq:label "Active" ; sq:displayOrder "2"^^xsd:integer .
+
+            ex:Lifecycle
+                a sq:StateMachine ;
+                sq:appliesTo ex:Project ;
+                sq:initialState ex:Draft ;
+                sq:state ex:Draft, ex:Active ;
+                sq:transition
+                    [ a sq:Transition ; sq:name "activate" ; sq:from ex:Draft ; sq:to ex:Active ;
+                      sq:trigger sq:UserAction ; rdfs:label "Begin work" ] .
+            """;
+        MappingResult result = SnapshotMapper.map(buildModel(turtle, ReasonerSetting.NONE));
+
+        assertThat(result.issues()).isEmpty();
+        StateMachineDefinition machine = result.stateMachines().get(Fixtures.PROJECT_IRI);
+        assertThat(machine.transitions().get(0).label()).contains("Begin work");
+    }
+
+    /**
+     * A transition with neither label has an empty label. The mapper does not humanise the name:
+     * that fallback belongs to the presentation layer.
+     */
+    @Test
+    void transitionWithoutLabelHasAnEmptyLabel() {
+        String turtle = """
+            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix owl:  <http://www.w3.org/2002/07/owl#> .
+            @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+
+            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+
+            ex:Project a owl:Class .
+            ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .
+            ex:Active a sq:State ; sq:label "Active" ; sq:displayOrder "2"^^xsd:integer .
+
+            ex:Lifecycle
+                a sq:StateMachine ;
+                sq:appliesTo ex:Project ;
+                sq:initialState ex:Draft ;
+                sq:state ex:Draft, ex:Active ;
+                sq:transition
+                    [ a sq:Transition ; sq:name "activate" ; sq:from ex:Draft ; sq:to ex:Active ;
+                      sq:trigger sq:UserAction ] .
+            """;
+        MappingResult result = SnapshotMapper.map(buildModel(turtle, ReasonerSetting.NONE));
+
+        assertThat(result.issues()).isEmpty();
+        StateMachineDefinition machine = result.stateMachines().get(Fixtures.PROJECT_IRI);
+        assertThat(machine.transitions().get(0).label()).isEmpty();
+    }
+
+    /**
+     * A blank {@code sq:label} is treated as absent: the transition is kept, with an empty label and
+     * no issue, rather than rejected by the {@link Transition} constructor.
+     */
+    @Test
+    void blankSqLabelIsTreatedAsAbsent() {
+        String turtle = """
+            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix owl:  <http://www.w3.org/2002/07/owl#> .
+            @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+
+            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+
+            ex:Project a owl:Class .
+            ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .
+            ex:Active a sq:State ; sq:label "Active" ; sq:displayOrder "2"^^xsd:integer .
+
+            ex:Lifecycle
+                a sq:StateMachine ;
+                sq:appliesTo ex:Project ;
+                sq:initialState ex:Draft ;
+                sq:state ex:Draft, ex:Active ;
+                sq:transition
+                    [ a sq:Transition ; sq:name "begin" ; sq:from ex:Draft ; sq:to ex:Active ;
+                      sq:trigger sq:UserAction ; sq:label "" ] ,
+                    [ a sq:Transition ; sq:name "resume" ; sq:from ex:Draft ; sq:to ex:Active ;
+                      sq:trigger sq:UserAction ; sq:label "  " ] .
+            """;
+        MappingResult result = SnapshotMapper.map(buildModel(turtle, ReasonerSetting.NONE));
+
+        assertThat(result.issues()).isEmpty();
+        StateMachineDefinition machine = result.stateMachines().get(Fixtures.PROJECT_IRI);
+        assertThat(machine.transitions()).hasSize(2);
+        assertThat(machine.transitions())
+                .allSatisfy(transition -> assertThat(transition.label()).isEmpty());
+    }
+
     private static MappingResult mapReferenceOntology(ReasonerSetting reasoner) {
         OntModel model = buildModel(Fixtures.referenceOntology().content(), reasoner);
         return SnapshotMapper.map(model);

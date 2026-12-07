@@ -3,12 +3,12 @@ package org.sequeless.ontology.api;
 import java.util.Objects;
 
 /**
- * The outcome of an {@link OntologyAdministration#importDocument} call: whether the imported document was
- * accepted, the {@link OntologyReport} produced while validating it, and how many types the
- * resulting schema contains. {@code accepted} is {@code false} only when the caller opted into
- * seeing a rejection rather than an {@link OntologyException} — the port contract itself throws on
- * inconsistency, so a conforming implementation's {@code importDocument} either returns an accepted
- * report or throws; it does not return a rejected one.
+ * The outcome of an {@link OntologyAdministration#importDocument} or {@link
+ * OntologyAdministration#validate} call: whether the imported document was accepted, the {@link
+ * OntologyReport} produced while validating it, and how many types the resulting schema contains. {@code accepted} is {@code false} only for {@link
+ * OntologyAdministration#validate}, which reports an inconsistent document instead of throwing. A
+ * conforming {@code importDocument} either returns an accepted report or throws {@link
+ * OntologyException}; it never returns a rejected one.
  *
  * @param accepted whether the imported document was applied
  * @param report the outcome of validating the imported document; must not be {@code null}
