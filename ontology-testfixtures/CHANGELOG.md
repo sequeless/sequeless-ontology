@@ -15,6 +15,14 @@
 * The following workspace dependencies were updated
     * org.sequeless:automation-contract bumped to 0.4.0
 
+## [0.5.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-testfixtures-v0.4.1...ontology-testfixtures-v0.5.0) (2026-12-07)
+
+
+### Features
+
+* **ontology:** add issue positions, transition label and validate-only import ([615fb07](https://github.com/sequeless/sequeless-ontology/commit/615fb07fc78aa6efd9069ab62178fb7ce71165af))
+* **ontology:** import the ontology from sequeless-prototype@8ee2360 ([b2ff8a6](https://github.com/sequeless/sequeless-ontology/commit/b2ff8a689f288c9ac810c3482e84029a4eecd759))
+
 ## [0.4.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-testfixtures-v0.3.0...ontology-testfixtures-v0.4.0) (2026-12-07)
 
 
