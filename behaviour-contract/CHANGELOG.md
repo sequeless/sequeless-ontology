@@ -6,6 +6,13 @@
 * The following workspace dependencies were updated
     * org.sequeless:schema-contract bumped to 0.3.0
 
+## [0.4.0](https://github.com/sequeless/sequeless-ontology/compare/behaviour-contract-v0.3.0...behaviour-contract-v0.4.0) (2026-12-07)
+
+
+### Features
+
+* **ontology:** add issue positions, transition label and validate-only import ([615fb07](https://github.com/sequeless/sequeless-ontology/commit/615fb07fc78aa6efd9069ab62178fb7ce71165af))
+
 ## [0.3.0](https://github.com/sequeless/sequeless-ontology/compare/behaviour-contract-v0.2.0...behaviour-contract-v0.3.0) (2026-11-28)
 
 
