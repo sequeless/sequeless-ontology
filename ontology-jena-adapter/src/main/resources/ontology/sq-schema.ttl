@@ -1,4 +1,4 @@
-@prefix sq:   <https://sequeless.dev/ns/meta#> .
+@prefix sq:   <https://sequeless.org/ns/meta#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .
 @prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -8,10 +8,10 @@
 # The schema half of the canonical Turtle declaration of the sq: vocabulary (see
 # docs/architecture/sq-vocabulary.md, T1). The behaviour half is sq-behaviour.ttl in this directory.
 # Any ontology document that uses sq: terms imports the union of both files via
-# owl:imports <https://sequeless.dev/ns/meta>; ImportResolver merges them under that IRI.
+# owl:imports <https://sequeless.org/ns/meta>; ImportResolver merges them under that IRI.
 #
 
-<https://sequeless.dev/ns/meta>
+<https://sequeless.org/ns/meta>
     a owl:Ontology .
 
 sq:label

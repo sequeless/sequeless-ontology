@@ -111,11 +111,11 @@ class SnapshotMapperTest {
     @Test
     void reservedTermIsRejectedWithTheDocumentedMessage() {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Widget a owl:Class ; sq:permission true .
             """;
@@ -146,13 +146,13 @@ class SnapshotMapperTest {
     @Test
     void firstTransitionWinsWhenTwoShareATransitionRef() {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
             @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
             @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Project a owl:Class .
             ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .
@@ -197,12 +197,12 @@ class SnapshotMapperTest {
     @Test
     void aFirstTransitionWithNoActionsStillClaimsItsTransitionRef() {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
             @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Project a owl:Class .
             ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .
@@ -240,13 +240,13 @@ class SnapshotMapperTest {
     @Test
     void multiRangePropertyCoercesWithMostSpecificRange() {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
             @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
             @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Project a owl:Class .
             ex:amount a owl:DatatypeProperty ; rdfs:domain ex:Project ; rdfs:range xsd:decimal, xsd:integer .
@@ -284,12 +284,12 @@ class SnapshotMapperTest {
     @Test
     void transitionLabelComesFromSqLabel() {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
             @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Project a owl:Class .
             ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .
@@ -317,13 +317,13 @@ class SnapshotMapperTest {
     @Test
     void transitionLabelFallsBackToRdfsLabel() {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
             @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
             @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Project a owl:Class .
             ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .
@@ -352,12 +352,12 @@ class SnapshotMapperTest {
     @Test
     void transitionWithoutLabelHasAnEmptyLabel() {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
             @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Project a owl:Class .
             ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .
@@ -386,12 +386,12 @@ class SnapshotMapperTest {
     @Test
     void blankSqLabelIsTreatedAsAbsent() {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
             @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Project a owl:Class .
             ex:Draft  a sq:State ; sq:label "Draft"  ; sq:displayOrder "1"^^xsd:integer .

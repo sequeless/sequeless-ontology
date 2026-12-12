@@ -27,10 +27,10 @@ import org.sequeless.ontology.testfixtures.Fixtures;
  */
 class FilterSortHintsTest {
 
-    private static final String NS = "https://sequeless.dev/ns/meta#";
+    private static final String NS = "https://sequeless.org/ns/meta#";
     private static final String OWL_NS = "http://www.w3.org/2002/07/owl#";
     private static final String XSD_NS = "http://www.w3.org/2001/XMLSchema#";
-    private static final String EX = "https://sequeless.dev/ns/ref#";
+    private static final String EX = "https://sequeless.org/ns/ref#";
 
     @Test
     void bundledVocabularyDeclaresBothHintsAsBooleanAnnotationProperties() {
@@ -101,13 +101,13 @@ class FilterSortHintsTest {
     /** Maps a one-type ontology (ex:Project, ex:Person) with the given property declarations. */
     private static TypeDefinition project(String properties) {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
             @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
             @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Project a owl:Class .
             ex:Person  a owl:Class .

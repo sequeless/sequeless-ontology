@@ -103,7 +103,7 @@ class ShaclDataGraphBuilderTest {
 
     @Test
     void unknownTypeIsRejectedWithItsIri() {
-        String unknownType = "https://sequeless.dev/ns/ref#Nonexistent";
+        String unknownType = "https://sequeless.org/ns/ref#Nonexistent";
         ValidatableObject unknown = new ValidatableObject(ObjectId.random(), unknownType, Map.of());
 
         assertThatThrownBy(() -> ShaclDataGraphBuilder.build(SCHEMA, unknown))

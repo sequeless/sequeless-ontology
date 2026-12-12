@@ -301,7 +301,7 @@ class JenaOntologyPortTest {
      */
     private static OntologyDocument malformedTurtle() {
         return new OntologyDocument("""
-                @prefix ex: <https://sequeless.dev/ns/ref#> .
+                @prefix ex: <https://sequeless.org/ns/ref#> .
 
                 ex:Thing ex:label "unterminated .
                 """, OntologyFormat.TURTLE);

@@ -18,10 +18,10 @@ import org.sequeless.ontology.api.OntologyFormat;
 public final class Fixtures {
 
     /** Document IRI of the reference-domain ontology — note: no trailing {@code #}. */
-    public static final String REFERENCE_ONTOLOGY_IRI = "https://sequeless.dev/ns/ref";
+    public static final String REFERENCE_ONTOLOGY_IRI = "https://sequeless.org/ns/ref";
 
     /** Document IRI of the variant exercising inverse and transitive object properties. */
-    public static final String INVERSE_TRANSITIVE_ONTOLOGY_IRI = "https://sequeless.dev/ns/ref-inverse-transitive";
+    public static final String INVERSE_TRANSITIVE_ONTOLOGY_IRI = "https://sequeless.org/ns/ref-inverse-transitive";
 
     /**
      * Term namespace of the reference domain. Every {@code REFERENCE_*} IRI constant below is this

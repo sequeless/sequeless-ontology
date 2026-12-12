@@ -40,7 +40,7 @@ import org.sequeless.ontology.jena.ReasonerSetting;
  */
 class RollupRuleMappingTest {
 
-    private static final String NS = "https://sequeless.dev/ns/ref#";
+    private static final String NS = "https://sequeless.org/ns/ref#";
     private static final String OPEN_TASK_COUNT_IRI = NS + "openTaskCount";
     private static final String STATUS_IRI = NS + "status";
     private static final String PRIORITY_IRI = NS + "priority";
@@ -51,13 +51,13 @@ class RollupRuleMappingTest {
     private static final String PROJECT_UUID = "7d1e2f3a-4b5c-4d6e-8f70-123456789abc";
 
     private static final String HEADER = """
-        @prefix sq:   <https://sequeless.dev/ns/meta#> .
+        @prefix sq:   <https://sequeless.org/ns/meta#> .
         @prefix owl:  <http://www.w3.org/2002/07/owl#> .
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-        @prefix ex:   <https://sequeless.dev/ns/ref#> .
+        @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-        <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+        <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
         ex:Project a owl:Class .
         ex:Task a owl:Class .
@@ -256,7 +256,7 @@ class RollupRuleMappingTest {
         RDFDataMgr.read(
                 rdfModel,
                 new ByteArrayInputStream(turtle.getBytes(StandardCharsets.UTF_8)),
-                "https://sequeless.dev/ns/ref",
+                "https://sequeless.org/ns/ref",
                 Lang.TURTLE);
         return OntModelFactory.createModel(
                 rdfModel.getGraph(), ReasonerSetting.NONE.specification(), ImportResolver.withBundledMeta());

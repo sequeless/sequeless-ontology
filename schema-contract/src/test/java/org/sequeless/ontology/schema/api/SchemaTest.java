@@ -116,7 +116,7 @@ class SchemaTest {
     @Test
     void prefixesAreUnmodifiableAndUnaffectedByLaterMutationOfCallerMap() {
         Map<String, String> callerPrefixes = new HashMap<>();
-        callerPrefixes.put("sq", "https://sequeless.dev/ns/meta#");
+        callerPrefixes.put("sq", "https://sequeless.org/ns/meta#");
 
         Schema schema = new Schema(VERSION, "https://example.org/ns", Optional.empty(), callerPrefixes, List.of());
         callerPrefixes.put("ex", "https://example.org/ns#");
