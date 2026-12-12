@@ -9,6 +9,12 @@
     * org.sequeless:automation-contract bumped to 0.4.0,
     * org.sequeless:ontology-testfixtures bumped to 0.4.1
 
+* The following workspace dependencies were updated
+    * org.sequeless:automation-contract bumped to 0.5.0,
+    * org.sequeless:behaviour-contract bumped to 0.5.0,
+    * org.sequeless:ontology-core bumped to 0.5.0,
+    * org.sequeless:ontology-testfixtures bumped to 0.5.2
+
 ## [0.7.1](https://github.com/sequeless/sequeless-ontology/compare/ontology-jena-adapter-v0.7.0...ontology-jena-adapter-v0.7.1) (2026-12-12)
 
 

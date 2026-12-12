@@ -11,7 +11,7 @@
 
   <groupId>org.sequeless</groupId>
   <artifactId>ontology-postgres-adapter</artifactId>
-  <version>0.4.1</version>
+  <version>0.5.0</version>
   <packaging>jar</packaging>
 
   <name>Sequeless Ontology Postgres Adapter</name>
@@ -39,7 +39,7 @@
     <dependency>
       <groupId>org.sequeless</groupId>
       <artifactId>ontology-core</artifactId>
-      <version>0.4.1</version>
+      <version>0.5.0</version>
     </dependency>
     <!-- The port's signatures and the store's Scope come from kernel-identity; declared so it is not used undeclared. -->
     <dependency>
@@ -51,7 +51,7 @@
     <dependency>
       <groupId>org.sequeless</groupId>
       <artifactId>ontology-testfixtures</artifactId>
-      <version>0.5.1</version>
+      <version>0.5.2</version>
       <scope>test</scope>
     </dependency>
     <!--
