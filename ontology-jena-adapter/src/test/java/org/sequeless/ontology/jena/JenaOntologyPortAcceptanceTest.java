@@ -212,11 +212,11 @@ class JenaOntologyPortAcceptanceTest {
         // through JenaOntologyPort.buildStateFrom (wired in T8, per finding F35), not just directly
         // against SqVocabulary as SnapshotMapperTest already does.
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Widget a owl:Class ; sq:permission true .
             """;

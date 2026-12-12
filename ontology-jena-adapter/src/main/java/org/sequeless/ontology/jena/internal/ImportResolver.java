@@ -11,7 +11,7 @@ import org.apache.jena.riot.RDFDataMgr;
 
 /**
  * Pre-registers this adapter's own bundled copy of the {@code sq:} vocabulary against its ontology
- * IRI in a fresh {@link GraphRepository}, so that {@code owl:imports <https://sequeless.dev/ns/meta>}
+ * IRI in a fresh {@link GraphRepository}, so that {@code owl:imports <https://sequeless.org/ns/meta>}
  * — which every ontology using the {@code sq:} vocabulary declares — resolves without ever touching
  * the network. Any other {@code owl:imports} target is left unregistered and fails inside {@code
  * OntModelFactory.createModel}; {@link OntModelBuilder} is responsible for catching that and
@@ -24,7 +24,7 @@ import org.apache.jena.riot.RDFDataMgr;
  */
 public final class ImportResolver {
 
-    public static final String SQ_META_IRI = "https://sequeless.dev/ns/meta";
+    public static final String SQ_META_IRI = "https://sequeless.org/ns/meta";
 
     private static final String SQ_META_SCHEMA_RESOURCE = "ontology/sq-schema.ttl";
 

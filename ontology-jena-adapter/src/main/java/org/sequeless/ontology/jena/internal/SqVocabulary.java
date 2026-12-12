@@ -9,7 +9,7 @@ import org.apache.jena.rdf.model.ResourceFactory;
 import org.sequeless.ontology.jena.ReasonerSetting;
 
 /**
- * The {@code sq:} annotation vocabulary (namespace {@code https://sequeless.dev/ns/meta#}) as Jena
+ * The {@code sq:} annotation vocabulary (namespace {@code https://sequeless.org/ns/meta#}) as Jena
  * {@link Property} constants, plus rejection of the terms reserved for later phases. This class is
  * a direct transcription of {@code docs/architecture/sq-vocabulary.md} — that document is the
  * source of truth; this class must not drift from it, in particular the constant used for each
@@ -21,7 +21,7 @@ import org.sequeless.ontology.jena.ReasonerSetting;
 public final class SqVocabulary {
 
     /** The {@code sq:} namespace, including the trailing {@code #} fragment separator. */
-    static final String NS = "https://sequeless.dev/ns/meta#";
+    static final String NS = "https://sequeless.org/ns/meta#";
 
     /** {@code sq:label} — overrides {@code rdfs:label}; see {@link SnapshotMapper}'s label resolution. */
     static final Property LABEL = property("label");

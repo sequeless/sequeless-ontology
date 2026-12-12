@@ -1,4 +1,4 @@
-@prefix ex:  <https://sequeless.dev/ns/ref#> .
+@prefix ex:  <https://sequeless.org/ns/ref#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 
@@ -9,7 +9,7 @@
 # inverse of its own.
 #
 
-<https://sequeless.dev/ns/ref-inverse-transitive>
+<https://sequeless.org/ns/ref-inverse-transitive>
     a owl:Ontology .
 
 ex:Component

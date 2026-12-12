@@ -35,18 +35,18 @@ class UnknownPluginActivationTest {
 
     private static final Scope SCOPE = Fixtures.defaultScope();
     private static final TenantId TENANT = TenantId.DEFAULT;
-    private static final String REF_NS = "https://sequeless.dev/ns/ref#";
+    private static final String REF_NS = "https://sequeless.org/ns/ref#";
     private static final String WORKLOAD_IRI = REF_NS + "workload";
     private static final String UNREGISTERED_PLUGIN_NAME = "totally-unregistered-plugin";
 
     private static final String UNKNOWN_PLUGIN_TURTLE = """
-        @prefix sq:   <https://sequeless.dev/ns/meta#> .
+        @prefix sq:   <https://sequeless.org/ns/meta#> .
         @prefix owl:  <http://www.w3.org/2002/07/owl#> .
         @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
         @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-        @prefix ex:   <https://sequeless.dev/ns/ref#> .
+        @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-        <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+        <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
         ex:Person a owl:Class .
 
@@ -103,13 +103,13 @@ class UnknownPluginActivationTest {
     @Test
     void propertyInheritedByMultipleSubtypesProducesExactlyOneIssue() {
         String turtle = """
-            @prefix sq:   <https://sequeless.dev/ns/meta#> .
+            @prefix sq:   <https://sequeless.org/ns/meta#> .
             @prefix owl:  <http://www.w3.org/2002/07/owl#> .
             @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
             @prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
-            @prefix ex:   <https://sequeless.dev/ns/ref#> .
+            @prefix ex:   <https://sequeless.org/ns/ref#> .
 
-            <https://sequeless.dev/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.dev/ns/meta> .
+            <https://sequeless.org/ns/ref> a owl:Ontology ; owl:imports <https://sequeless.org/ns/meta> .
 
             ex:Person a owl:Class .
             ex:Employee a owl:Class ; rdfs:subClassOf ex:Person .
