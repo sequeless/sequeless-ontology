@@ -15,6 +15,22 @@
 * The following workspace dependencies were updated
     * org.sequeless:automation-contract bumped to 0.4.0
 
+## [0.5.1](https://github.com/sequeless/sequeless-ontology/compare/ontology-testfixtures-v0.5.0...ontology-testfixtures-v0.5.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* use the sequeless.org namespace IRIs ([b72d63d](https://github.com/sequeless/sequeless-ontology/commit/b72d63dc0373bac926fb4ec4ac90dc5be741dcf1))
+
+
+### Dependencies
+
+* The following workspace dependencies were updated
+    * org.sequeless:schema-contract bumped to 0.3.1,
+    * org.sequeless:automation-contract bumped to 0.4.1,
+    * org.sequeless:behaviour-contract bumped to 0.4.1,
+    * org.sequeless:ontology-core bumped to 0.4.1
+
 ## [0.5.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-testfixtures-v0.4.1...ontology-testfixtures-v0.5.0) (2026-12-07)
 
 

@@ -3,6 +3,9 @@
 * The following workspace dependencies were updated
     * org.sequeless:schema-contract bumped to 0.3.0
 
+* The following workspace dependencies were updated
+    * org.sequeless:schema-contract bumped to 0.3.1
+
 ## [0.4.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-core-v0.3.0...ontology-core-v0.4.0) (2026-12-07)
 
 
