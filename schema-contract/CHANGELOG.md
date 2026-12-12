@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/sequeless/sequeless-ontology/compare/schema-contract-v0.3.0...schema-contract-v0.3.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* use the sequeless.org namespace IRIs ([b72d63d](https://github.com/sequeless/sequeless-ontology/commit/b72d63dc0373bac926fb4ec4ac90dc5be741dcf1))
+
 ## [0.3.0](https://github.com/sequeless/sequeless-ontology/compare/schema-contract-v0.2.0...schema-contract-v0.3.0) (2026-11-28)
 
 
