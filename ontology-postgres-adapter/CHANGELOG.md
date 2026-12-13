@@ -15,6 +15,9 @@
     * org.sequeless:ontology-testfixtures bumped to 0.5.1,
     * org.sequeless:ontology-core bumped to 0.4.1
 
+* The following workspace dependencies were updated
+    * org.sequeless:ontology-testfixtures bumped to 0.6.0
+
 ## [0.5.0](https://github.com/sequeless/sequeless-ontology/compare/ontology-postgres-adapter-v0.4.1...ontology-postgres-adapter-v0.5.0) (2026-12-12)
 
 
