@@ -8,7 +8,7 @@ This page lists recent merged pull requests and the work still open. The README 
 - PR #27 adds the PostgreSQL ontology document store.
 - PR #22 makes `NoConsistentOntologyException` the typed port failure.
 - PR #14 adds the validation API and its Jena implementation.
-- PR #26 completes this repository's part of the facet contract change to sequeless-query. [ADR 0005](docs/adr/0005-facet-core-moves-to-sequeless-query.md) records the decision.
+- PR #26 completes this repository's part of the facet contract change to sequeless-query. [ADR 0005](adr/0005-facet-core-moves-to-sequeless-query.md) records the decision.
 
 ## Open now
 
