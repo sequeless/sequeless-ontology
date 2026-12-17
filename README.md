@@ -69,7 +69,7 @@ Adapters implement these ports.
 
 | Port | Declared at | Implemented by |
 | --- | --- | --- |
-| `OntologyAdministration` | `ontology-core/src/main/java/org/sequeless/ontology/api/OntologyAdministration.java:56` | `JenaOntologyPort`, `InMemoryOntologyPort` |
+| `OntologyAdministration` | `ontology-core/src/main/java/org/sequeless/ontology/api/OntologyAdministration.java:62` | `JenaOntologyPort`, `InMemoryOntologyPort` |
 | `ShapeValidationPort` | `ontology-core/src/main/java/org/sequeless/ontology/api/ShapeValidationPort.java:24` | `ShaclValidationPort` |
 | `ValidationSchema` | `ontology-core/src/main/java/org/sequeless/ontology/api/ValidationSchema.java:13` | `SchemaValidationSchema` |
 | `OntologyDocumentStore` | `ontology-core/src/main/java/org/sequeless/ontology/spi/OntologyDocumentStore.java:35` | `PostgresOntologyDocumentStore`, `InMemoryOntologyDocumentStore` |
@@ -99,7 +99,7 @@ These types report a missing or inconsistent Ontology.
 
 Each contract module has its public types in `api` and its extension points in `spi`.
 
-Wiring happens in the deployable application. `JenaOntologyPort` has a private constructor (`JenaOntologyPort.java:183`). Use one of its public factories: `fromDocument` (line 207), `fromSource` (line 230), or `fromStore` (line 267). `PostgresOntologyDocumentStore` takes a `DataSource` in its constructor (`PostgresOntologyDocumentStore.java:37`). No module registers its classes with `ServiceLoader`.
+Wiring happens in the deployable application. `JenaOntologyPort` has a private constructor (`JenaOntologyPort.java:193`). Use one of its public factories: `fromDocument` (line 217), `fromSource` (line 240), or `fromStore` (line 277). `PostgresOntologyDocumentStore` takes a `DataSource` in its constructor (`PostgresOntologyDocumentStore.java:37`). No module registers its classes with `ServiceLoader`.
 
 ### Importing a document
 
@@ -160,20 +160,20 @@ The versions below come from [`.release-please-manifest.json`](.release-please-m
 
 | Module | Version |
 | --- | --- |
-| `ontology-core` | 0.3.0 |
-| `schema-contract` | 0.3.0 |
-| `behaviour-contract` | 0.3.0 |
-| `automation-contract` | 0.3.0 |
-| `ontology-jena-adapter` | 0.5.0 |
-| `ontology-postgres-adapter` | 0.2.0 |
-| `ontology-testfixtures` | 0.3.0 |
+| `ontology-core` | 0.5.0 |
+| `schema-contract` | 0.3.1 |
+| `behaviour-contract` | 0.5.0 |
+| `automation-contract` | 0.5.0 |
+| `ontology-jena-adapter` | 0.7.2 |
+| `ontology-postgres-adapter` | 0.5.0 |
+| `ontology-testfixtures` | 0.5.2 |
 
 Recent merged and open work is listed in [`docs/recent-and-open-work.md`](docs/recent-and-open-work.md).
 
 ### Deferred in code
 
 - The state-machine interpreter is a later phase (`behaviour-contract/src/main/java/org/sequeless/ontology/behaviour/api/StateMachineDefinition.java:9-10`).
-- `ImportMode` declares only `REPLACE`. `JenaOntologyPort` rejects every other mode (`JenaOntologyPort.java:375-377`).
+- `ImportMode` declares only `REPLACE`. `JenaOntologyPort` rejects every other mode (`JenaOntologyPort.java:385-387`).
 
 ## Build and test
 
